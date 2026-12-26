@@ -1,8 +1,17 @@
 # AirRC pulmonary segmentation
 
-三维肺动脉、肺静脉和气道腔分割实验。当前主线为 AirRC M0 基线上的 Skeleton Recall Loss（P1）及 CT 引导局部残差细化（P2）实验。PARSE22 独立监督实验已按用户要求保存检查点并暂停。
+三维肺动脉、肺静脉和气道腔分割研究。
 
-## 实验状态
+## 分割方法与对照实验
+
+| 研究 | 评估范围 | 内容 |
+|---|---|---|
+| **[PARSE2022 · VesMamba 改进方案与五指标](studies/parse2022_refinement/README.md)** | 独立训练，16 例验证 | 原 Ours、VesMamba、A0 至 E1 的设计与配对差值，[修正头和损失实现](studies/parse2022_refinement/methods/) |
+| **[AirRC · TfeNet 重训与最大连通域过滤](studies/airrc_airway/README.md)** | 38 例独立测试 | 双模型并集、过滤、填洞及 AirRC Ours 的对照 |
+
+PARSE2022 独立训练按患者划分为 64 例训练、16 例验证、20 例测试。下方 AirRC M0 的跨数据集评估使用全部 100 例 PARSE2022 公开标注病例，两套结果分别报告。
+
+## AirRC M0 基线
 
 - AirRC M0 已完成 100,000 步，最佳权重来自第 400 个 epoch。
 - AirRC 按患者固定为 178 例训练、38 例验证、38 例独立测试，seed 为 2026。
@@ -124,16 +133,12 @@ bash scripts/evaluate_parse.sh "$PARSE_RUN/manifest.json" "$MODEL" "$PARSE_RUN/r
 
 对新 CT 使用已有权重并导出原始空间标签，见 [独立推理说明](docs/inference.md)。
 
-## PARSE22 independent supervised experiments
+## PARSE22 早期独立训练方案
 
-A separate binary U-Mamba P0/P1/P2 family uses a frozen64/16/20 split and100000 optimizer updates per group, all from scratch. P2 uses the supplied CT-guided residual refiner. See the [protocol](docs/parse22_supervised_protocol.md) and [current reports](reports/parse22_supervised/README.md). Historical [AirRC→PARSE22](reports/parse2022/) scores remain a separate cross-dataset evaluation and are excluded from this comparison.
-
-This family is currently paused at the PARSE22 P0 step1750 checkpoint by user instruction. Its data, configuration and checkpoint are retained; AirRC uses GPU0 while GPU1 is reserved for the user's other experiment.
+早期二分类 U-Mamba P0/P1/P2 方案使用固定的 64/16/20 划分，每组计划从头训练 100,000 步，P2 使用 CT 引导的残差细化。该批次的 P0 记录停在第 1,750 步，详见[训练协议](docs/parse22_supervised_protocol.md)和[归档报告](reports/parse22_supervised/README.md)。后续 [VesMamba 改进实验](studies/parse2022_refinement/README.md)单独记录初始化与选模过程。
 
 ## AirRC M0 / P1 / P2
 
 Reuse the completed M0 as P0_M0. AirRC-P1 adds three-foreground-class Skeleton Recall Loss; AirRC-P2 adds the supplied four-class CT residual refiner to P1. Both variants start independently from scratch, each using one GPU, retaining M0's178/38/38 split,1mm plan,128³ patch,batch2, original4/2 augmentation workers and100000 training-iteration budget. Validation selects the mean patient Dice across PA/PV/airway lumen. All three structures receive the frozen basic and skeleton/branch metrics, with AV confusion metrics for PA/PV.
 
-See the [AirRC variant protocol](docs/airrc_ablation_protocol.md) and [current reports](reports/airrc_ablation/README.md). Original M0 and cross-dataset result files are retained unchanged. AirRC group names and directories are independent of the paused PARSE22 supervised family.
-
-Current resource arrangement(2026-11-10): P1 completed100000 training iterations. At the user's instruction, P2 resumes its own8500-iteration checkpoint on the same GPU0. All remaining segmentation training, validation and evaluation run serially on GPU0; GPU1 remains reserved for the user's other experiment. PARSE22 stays paused.
+See the [AirRC variant protocol](docs/airrc_ablation_protocol.md) and [reports](reports/airrc_ablation/README.md). The November 10, 2026 archive records 100,000 training iterations for P1 and a restart from iteration 8,500 for P2.

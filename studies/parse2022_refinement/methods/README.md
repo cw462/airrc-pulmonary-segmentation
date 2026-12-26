@@ -2,6 +2,8 @@
 
 [B1–B4 与 C1](model_b.py)联合训练 VesMamba 主干和拓扑门控，用中心线与不确定性调节前景引导信号。[C2](model_c.py)固定主干，只训练输出端的残差修正头。[D 组](model_d.py)引入中心点保护、双尺度特征和固定间隔，[E1](model_e.py)按误分体素的可修正幅度调整间隔。[监督项](loss_b.py)包括中心线、分支覆盖和背景误检。
 
+[F2 与 F3](../f23/README.md) 在解码器末两级添加[跳连对齐或原型对比模块](model_f23.py)，共享[分支、中心线和背景保护损失](loss_f23.py)。[接入函数](integrate_f23.py)包含构建、零步等价性核对、损失和学习率更新。可在仓库根目录运行 `python -m studies.parse2022_refinement.methods.check_f23`。合成主干用于接口、梯度和输出测试。
+
 ## 合成测试
 
 安装 NumPy 和 PyTorch 后，在仓库根目录运行

@@ -1,6 +1,8 @@
 # PARSE2022 肺动脉分割 · VesMamba 改进实验
 
-**研究问题**　能否在提高 VesMamba 的 Dice 时保住分支覆盖，并控制边界误差？比较固定的 16 例验证患者，单随机种子 2026。13 个续训组均已完成 10,000 步训练和五轮整例验证。
+**[F2 与 F3 逐轮对照](f23/README.md)**　两种解码器适配器从 VesMamba 第 90,000 步独立续训，使用同一批 16 例和同设备重测的基线。[可直接读取的完整报告](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/f23/README.md)
+
+**研究问题**　能否在提高 VesMamba 的 Dice 时保住分支覆盖，并控制边界误差？比较固定的 16 例验证患者，单随机种子 2026。本页 A0 至 E1 的 13 个续训组均已完成 10,000 步训练和五轮整例验证。
 
 [五指标三线表](validation.png) · [模型与损失代码](https://github.com/cw462/airrc-pulmonary-segmentation/tree/main/studies/parse2022_refinement/methods) · [验证汇总](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/validation.csv) · [逐轮 Dice](dice_history.csv) · [同一步数配对对照](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/paired_rounds.csv) · [E1 训练统计](e1_training.csv) · [AirRC 气道独立测试](https://github.com/cw462/airrc-pulmonary-segmentation/blob/main/studies/airrc_airway/README.md)
 

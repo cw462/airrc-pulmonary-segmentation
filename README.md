@@ -7,6 +7,7 @@
 | 研究 | 评估范围 | 内容 |
 |---|---|---|
 | **[PARSE2022 · VesMamba 改进方案与五指标](studies/parse2022_refinement/README.md)** | 独立训练，16 例验证 | 原 Ours、VesMamba、A0 至 E1 的设计与配对差值，[修正头和损失实现](studies/parse2022_refinement/methods/) |
+| **[PARSE2022 · F2 与 F3 逐轮对照](studies/parse2022_refinement/f23/README.md)** | 同一批 16 例验证 | 跳连引导上采样、前景与邻近背景原型，含五指标、分支得失和训练统计 |
 | **[AirRC · TfeNet 重训与最大连通域过滤](studies/airrc_airway/README.md)** | 38 例独立测试 | 双模型并集、过滤、填洞及 AirRC Ours 的对照 |
 
 PARSE2022 独立训练按患者划分为 64 例训练、16 例验证、20 例测试。下方 AirRC M0 的跨数据集评估使用全部 100 例 PARSE2022 公开标注病例，两套结果分别报告。

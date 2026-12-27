@@ -1,0 +1,85 @@
+{
+  "dataset": "PARSE2022",
+  "split_counts": {
+    "train": 64,
+    "validation": 16,
+    "held_out": 20
+  },
+  "evaluation_split": "validation",
+  "training_runs": {
+    "F2plus": {
+      "arm": "F2plus",
+      "seed": 2026,
+      "direction": false,
+      "final": 10000,
+      "device": "NVIDIA GeForce RTX 4090",
+      "start": "VesMamba",
+      "start_step": 90000,
+      "outputs": [
+        "F2plus"
+      ],
+      "peak_lr": {
+        "adapters": 0.0003,
+        "tail": 2e-06
+      }
+    },
+    "G1": {
+      "arm": "G1",
+      "seed": 2026,
+      "direction": true,
+      "final": 10000,
+      "device": "NVIDIA GeForce RTX 4090",
+      "start": "VesMamba",
+      "start_step": 90000,
+      "outputs": [
+        "G1",
+        "G1D"
+      ],
+      "peak_lr": {
+        "half": 5e-06,
+        "full": 1e-05,
+        "direction": 0.0003
+      }
+    }
+  },
+  "patch_size": [
+    128,
+    128,
+    128
+  ],
+  "spacing_mm": [
+    0.8,
+    0.8,
+    0.8
+  ],
+  "batch_size": 2,
+  "optimizer": "AdamW",
+  "weight_decay": 0.0001,
+  "lr_warmup_steps": 250,
+  "lr_decay": "cosine",
+  "final_lr_fraction": 0.1,
+  "tile_step_size": 0.5,
+  "mirroring": false,
+  "nsd_tolerance_mm": 1,
+  "common_steps": [
+    2000,
+    4000,
+    6000,
+    8000,
+    10000
+  ],
+  "extra_steps": {
+    "F2plus": [
+      500,
+      1000,
+      1500,
+      2500,
+      3000
+    ]
+  },
+  "selection": "highest unrounded patient-mean Dice among common steps; earliest on tie",
+  "bootstrap": {
+    "paired_samples": 10000,
+    "seed": 2026
+  }
+}

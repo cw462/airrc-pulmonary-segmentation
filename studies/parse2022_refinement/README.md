@@ -1,5 +1,7 @@
 # PARSE2022 肺动脉分割 · VesMamba 改进实验
 
+**[F2+、G1 与 G1D 五轮验证](f2plus_g1/README.md)**　F2+ 续训 4,000 步时，BDR80 较 VesMamba 提高 0.1923 个百分点，Dice 下降 0.0039 个百分点。[完整报告原文](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/f2plus_g1/README.md) · [逐轮结果](f2plus_g1/validation.csv) · [代码](f2plus_g1/code/)
+
 **[F2 与 F3 逐轮对照](f23/README.md)**　两种解码器适配器从 VesMamba 第 90,000 步独立续训，使用同一批 16 例和同设备重测的基线。[可直接读取的完整报告](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/f23/README.md)
 
 **研究问题**　能否在提高 VesMamba 的 Dice 时保住分支覆盖，并控制边界误差？比较固定的 16 例验证患者，单随机种子 2026。本页 A0 至 E1 的 13 个续训组均已完成 10,000 步训练和五轮整例验证。

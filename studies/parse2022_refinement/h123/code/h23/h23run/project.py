@@ -94,12 +94,17 @@ class Project:
         directory=self.root
         folder=directory/('validation_%05d'%step)
         directory.mkdir(parents=True,exist_ok=True)
-        if step==0:
-            v.validate(net.core.eval(),folder,90000)
-            if verify_zero:
-                v.validate(net.eval(),directory/'zero_student',0)
-        else:
-            v.validate(net.eval(),folder,step)
+        deterministic = torch.are_deterministic_algorithms_enabled()
+        torch.use_deterministic_algorithms(deterministic or self.arm == "H2")
+        try:
+            if step==0:
+                v.validate(net.core.eval(),folder,90000)
+                if verify_zero:
+                    v.validate(net.eval(),directory/'zero_student',0)
+            else:
+                v.validate(net.eval(),folder,step)
+        finally:
+            torch.use_deterministic_algorithms(deterministic)
         reader=v.PLANS.image_reader_writer_class()
         rows=[]
         edits=[]

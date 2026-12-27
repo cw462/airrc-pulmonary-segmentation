@@ -163,11 +163,14 @@ def supervise(args,lock):
         log = root/(arm+'.log')
         cmd = [sys.executable,'-u','-m','h23run.worker','--arm',arm,'--out',str(root/arm)]
         cmd += ['--demo'] if demo else ['--src',str(args.src),'--site',str(args.site)]
+        env=child_env(gpu,args.src)
+        if arm == 'H2':
+            env['CUBLAS_WORKSPACE_CONFIG']=':4096:8'
         with log.open('ab') as stream:
             stream.write(('\n--- '+datetime.now(timezone.utc).isoformat()+' ---\n').encode())
             stream.flush()
             child = subprocess.Popen(cmd,cwd=BASE,stdout=stream,stderr=subprocess.STDOUT,
-                env=child_env(gpu,args.src),start_new_session=True,
+                env=env,start_new_session=True,
                 pass_fds=(lock,) if card_fd is None else (lock,card_fd))
         running[arm] = child,card_fd
         record(arm,'running',device=gpu or 'synthetic CPU',pid=child.pid,log=log.name)

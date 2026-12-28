@@ -1,64 +1,97 @@
-# PARSE2022 肺动脉分割 · H1、H2 与 H3
+# PARSE2022 肺动脉分割 · VesMamba 与 H1、H2、H3、I1
 
-**H1 在 +6,000 步时的 Dice 和 HD95 均为五轮最优。** 与同卡 VesMamba 相比，Dice 提高 0.0320 个百分点，HD95 降低 0.0141 mm。五项百分制指标中 Dice、clDice、NSD 改善，Tsens 和 BDR80 下降。BDR80 的损失为 0.2465 个百分点，H1 未达到同时改善重叠度、保留分支覆盖并控制边界误差的目标。
+**四组各续训 10,000 步，共 20 轮验证。没有一轮同时提高 Dice、保持 BDR80 并使 HD95 不增加。** 2026 年 12 月 28 日汇总。四组从同一份第 90,000 步 VesMamba 权重独立启动。固定划分 64 例训练、16 例验证、20 例留出，单种子 2026。此处所有成绩来自同一批 16 例验证患者。
 
-[逐轮均值与标准差](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/validation.csv) · [配对差值与区间](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/paired.csv) · [误差分区](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/regions.csv) · [误检与漏检分组](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/direction_groups.csv) · [选模](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/selection.csv) · [训练统计](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/training.csv) · [前一轮 F2+、G1 与 G1D](../f2plus_g1/README.md)
+- **H1 +6,000 步** 的 Dice 为 87.7047%，较同卡基线提高 0.0320 个百分点，配对区间跨零。BDR80 下降 0.2465 个百分点。
+- **H3 +4,000 步** 有 15 例的 BDR80 提高，平均提高 1.5351 个百分点。16 例的误检体积均增加，HD95 均值增加 0.2495 mm。这是中间轮次，按 Dice 选中的是 +10,000 步。
+- **I1 +10,000 步** 的 NSD、Tsens、BDR80 和 HD95 均值改善，四项差值的配对区间均跨零。Dice 下降 0.0098 个百分点。按 Dice 选中的是 +2,000 步。
 
-## 训练与验证进度
+[五页六指标三线表](figures/PARSE2022_val16.pdf) · [逐轮均值与样本标准差](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/validation.csv) · [配对差值与区间](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/paired.csv) · [选模结果](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/selection.csv) · [模型与训练实现](code/) · [前一轮 F2+、G1、G1D](../f2plus_g1/README.md)
 
-北京时间 2026-12-27 22:23。每组从同一份 VesMamba 第 90,000 步权重独立续训 10,000 步。训练步数取已归档的进度，正式验证只统计完成全体 16 例评分的续训轮次。
+## 选中轮与固定终点
 
-| 方案 | 设备 | 续训进度 | 正式验证 | 选中轮次 |
+每组在 +2,000、+4,000、+6,000、+8,000、+10,000 步完成整例验证。按五轮未舍入的平均 Dice 取最高轮，同分取早。另报固定终点和 H3 分支覆盖最高的中间轮。差值均为候选减同设备 VesMamba，方括号为患者配对 bootstrap 95% 区间。Dice、BDR80 越高越好，HD95 越低越好。
+
+| 方案与续训步数 | 轮次 | ΔDice（百分点） | ΔBDR80（百分点） | ΔHD95（mm） |
 |---|---|---:|---:|---:|
-| H1 | RTX 4090 | +10,000 步 | 5/5 | +6,000 步 |
-| H2 | RTX 3090 · 0 | +200 步 | 0/5 | 待五轮完成 |
-| H3 | RTX 3090 · 1 | +2,025 步 | 1/5 | 待五轮完成 |
+| H1 +6,000 | 选中 | +0.0320 [-0.1024, +0.1783] | -0.2465 [-0.4368, -0.0518] | -0.0141 [-0.0725, +0.0401] |
+| H2 +8,000 | 选中 | -0.0326 [-0.0818, +0.0142] | -0.3398 [-0.5508, -0.1494] | +0.0195 [-0.0237, +0.0600] |
+| H3 +4,000 | 中间轮 | -0.1237 [-0.2618, +0.0011] | +1.5351 [+1.0501, +2.0292] | +0.2495 [-0.0103, +0.5332] |
+| H3 +10,000 | 选中、终点 | -0.0195 [-0.0813, +0.0438] | -0.6308 [-0.9689, -0.3287] | -0.0120 [-0.0818, +0.0606] |
+| I1 +2,000 | 选中 | -0.0059 [-0.0991, +0.0839] | -0.0529 [-0.2275, +0.0931] | +0.0130 [-0.0362, +0.0657] |
+| I1 +10,000 | 终点 | -0.0098 [-0.0899, +0.0697] | +0.0263 [-0.2037, +0.2356] | -0.0396 [-0.1053, +0.0228] |
 
-## 六指标对照
+![按 Dice 选出的四组权重与同卡基线](figures/selected.png)
 
-患者等权均值，前五项以 % 计，HD95 以 mm 计。括号内为该轮减去同设备 VesMamba 的逐例配对平均差，前五项用百分点，HD95 用 mm。**粗体差值表示改善**，HD95 越小越好。加粗步数为按 Dice 选出的轮次。NSD 容差为 1 mm。
+[固定 +10,000 步三线表](figures/final_10000.png) · [H1 +6,000、H2 +2,000、H3 +4,000 步对照](figures/H123_requested.png) · [H1 五轮三线表](figures/h1_val16.png)
+
+## 四种方法改了什么
+
+四组都保留冻结的 VesMamba 教师。主损失为 soft Dice 损失加 0.25 倍二元交叉熵，辅助项在前 1,000 步线性增加到全权重。H1–H3 冻结原网络，训练新增分支和复制的解码层。其共同保护项为 0.03 × 路径覆盖下限、0.025 × 教师已命中的中心点约束、0.025 × 邻近决策边界的真背景约束。
+
+| 方法与实现 | 特征与参数更新 | 辅助监督 |
+|---|---|---|
+| [H1 · 轴向注意力](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/code/h1/h1run/model.py) | 在 1/16 和 1/8 尺度沿三个空间轴计算注意力，修正三级跳连和两级解码特征。复制末三级解码层。 | 共同保护项 + 0.05 × 半分辨率中心线损失。[损失实现](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/code/h1/h1run/loss.py) |
+| [H2 · 边界细化](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/code/h23/h23run/model.py) | 融合 CT 局部对比、浅层编码和解码特征，将 2³ 个位置重排至通道维。复制末两级解码层。 | 共同保护项 + 0.07 × [有符号距离损失](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/code/h23/h23run/distance.py)，范围为距相反类别体素中心 2.4 mm 以内。 |
+| [H3 · 血管走向](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/code/h23/h23run/model.py) | 预测 13 个无向轴的权重，以两个半径聚合轴向两端的特征。复制末三级解码层。 | 共同保护项 + 0.025 × 中心线损失 + 0.012 × [路径方向损失](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/code/h23/h23run/axes.py)。 |
+| [I1 · 双视野融合](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/code/i1/i1run/model.py) | 保留局部 128³，另取同中心 256³ 并平均池化为 128³。在 1/4、1/8 尺度对齐并通过门控残差写回。更新上下文分支、学生深层和末三级解码器。 | 0.05 × 距离 + 0.03 × 分支 + 0.025 × 中心 + 0.03 × 双向保护。[损失实现](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/code/i1/i1run/loss.py) |
+
+**I1 的局部输入与上下文**　工作网格间距为 0.8 mm，两路实际视野分别为 102.4 mm 和 204.8 mm。每个批次包括一次均匀采样和一次前景采样，双视野共享镜像与强度增益。写回卷积零初始化。推理只用一个双视野学生。见[配对采样](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/code/i1/i1run/data.py)、[滑窗推理](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/code/i1/i1run/sliding.py)和[训练过程](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/code/i1/i1run/worker.py)。
+
+**I1 的分支权重**　VesMamba 在 64 例训练数据上构建覆盖缓存，共 50,649 条分支，耗时约 25 分钟。教师硬覆盖率在 [0.8, 0.9) 的 3,139 条分支权重为 3，其余为 1。可见段按物理弧长加权，同时约束覆盖下限和正类间隔。双向保护项覆盖教师正确预测的前景和靠近决策边界的真背景。训练缓存使用工作网格，正式 BDR80 在原始网格评分。
+
+[H2 与 H3 的损失函数](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/code/h23/h23run/loss.py) · [H 系列跨组对照](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/code/h23/compare_h123.py) · [每 500 步学习率、损失、梯度和显存统计](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/training.csv)
+
+## 误差来自哪里
+
+下表用同卡 VesMamba 的误检体积（FP）和漏检体积（FN）作事后分组。前两列为全部 16 例的体积变化。后两列为组内 Dice 差值，单位为百分点。分组依赖真值，只用于解释结果。
+
+| 方案与续训步数 | ΔFP（mL/例） | ΔFN（mL/例） | 基线 FP > FN 的 7 例 ΔDice | 基线 FN > FP 的 9 例 ΔDice |
+|---|---:|---:|---:|---:|
+| H1 +6,000 | -0.6408 | +0.5019 | +0.1337 | -0.0472 |
+| H2 +8,000 | -0.1604 | +0.2235 | +0.0467 | -0.0943 |
+| H3 +4,000 | +0.9235 | -0.5564 | -0.3214 | +0.0300 |
+| H3 +10,000 | -0.2456 | +0.2359 | +0.0142 | -0.0457 |
+| I1 +2,000 | -0.6634 | +0.5968 | +0.1477 | -0.1254 |
+| I1 +10,000 | -0.5497 | +0.4964 | +0.0854 | -0.0838 |
+
+按到相反真值类别体素中心的距离，将发生变化的体素分为 ≤1.6 mm 和 >1.6 mm 两个区域。各区对 Dice 差值的贡献可相加。分区依据与 NSD 的 1 mm 容差、训练距离监督的 2.4 mm 范围分别定义。
+
+- **H1** 在 +6,000 步时，边界带内贡献 −0.04712 个百分点，带外贡献 +0.07908 个百分点。相对基线，有 106 条分支跌破 80% 覆盖线，69 条新达标。跌破的分支中 75 条原本处于 [80%, 90%)。
+- **H2** 五轮边界带内的 Dice 贡献均为负。+8,000 步的带内贡献为 −0.02663 个百分点，带外贡献为 −0.00596 个百分点，平均漏检长度增加 19.58 mm。
+- **H3** 在 +4,000 步时，所有患者的 Tsens 均提高，漏检长度平均减少 112.33 mm。边界带内贡献 +0.01879 个百分点，带外贡献 −0.14252 个百分点。带外新增 18,152 个阳性体素，仅 1,169 个修复了漏检（6.44%），其余 16,983 个为新增误检。这里按体素合计。到 +10,000 步时 BDR80 低于基线 0.6308 个百分点。
+- **I1** 在 +10,000 步时，16 例均出现误检减少和漏检增加。BDR80 有 6 例改善、4 例持平、6 例下降。合计 67 条分支跌破覆盖线，63 条新达标。每例分支数不同，患者等权均值与分支总数的变化方向可以不同。
+
+[逐轮误差分组](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/direction_groups.csv) · [逐轮分区贡献与体素变化](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/regions.csv) · [H1 与 I1 分支跨线总数](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/branches.csv) · [分区算法](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/code/h23/h23run/regions.py)
+
+## 六指标逐轮结果
+
+同批患者等权均值。前五项为 %，HD95 为 mm。括号内为未舍入逐例配对差值的均值，前五项为百分点，HD95 为 mm。**加粗差值表示改善，加粗步数表示选中轮次。** H1 对照为 RTX 4090。H2、H3、I1 的 RTX 3090 基线逐例完全一致，合并显示。NSD 容差为 1 mm。
 
 | 方法 | 步数 | Dice ↑ | clDice ↑ | NSD ↑ | Tsens ↑ | BDR80 ↑ | HD95 ↓ |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| VesMamba（H1 对照） | 90,000 | 87.6727 | 87.0602 | 91.7021 | 88.6677 | 81.1701 | 3.4271 |
+| VesMamba · 4090 | 90,000 | 87.6727 | 87.0602 | 91.7021 | 88.6677 | 81.1701 | 3.4271 |
 | H1 | +2,000 | 87.6774 **(+0.0047)** | 87.0425 (-0.0177) | 91.6918 (-0.0103) | 88.4847 (-0.1830) | 80.6745 (-0.4956) | 3.4330 (+0.0059) |
 | H1 | +4,000 | 87.6384 (-0.0343) | 87.1168 **(+0.0565)** | 91.6862 (-0.0159) | 88.8432 **(+0.1755)** | 81.2690 **(+0.0989)** | 3.4719 (+0.0447) |
 | H1 | **+6,000** | 87.7047 **(+0.0320)** | 87.1692 **(+0.1089)** | 91.7265 **(+0.0245)** | 88.6074 (-0.0603) | 80.9235 (-0.2465) | 3.4130 **(-0.0141)** |
 | H1 | +8,000 | 87.6475 (-0.0252) | 87.1387 **(+0.0784)** | 91.6734 (-0.0286) | 88.4320 (-0.2357) | 80.5981 (-0.5719) | 3.5002 (+0.0730) |
 | H1 | +10,000 | 87.6730 **(+0.0003)** | 87.1541 **(+0.0938)** | 91.6965 (-0.0056) | 88.2790 (-0.3887) | 80.3573 (-0.8127) | 3.4139 **(-0.0132)** |
-| VesMamba（H2 对照） | 90,000 | 87.6729 | 87.0599 | 91.7026 | 88.6693 | 81.1701 | 3.4271 |
-| VesMamba（H3 对照） | 90,000 | 87.6729 | 87.0599 | 91.7026 | 88.6693 | 81.1701 | 3.4271 |
+| VesMamba · 3090 | 90,000 | 87.6729 | 87.0599 | 91.7026 | 88.6693 | 81.1701 | 3.4271 |
+| H2 | +2,000 | 87.6192 (-0.0537) | 87.0131 (-0.0468) | 91.6550 (-0.0476) | 88.1142 (-0.5551) | 80.0876 (-1.0825) | 3.4014 **(-0.0257)** |
+| H2 | +4,000 | 87.6350 (-0.0379) | 87.1684 **(+0.1085)** | 91.6422 (-0.0603) | 88.4737 (-0.1957) | 80.6657 (-0.5043) | 3.4476 (+0.0204) |
+| H2 | +6,000 | 87.6283 (-0.0446) | 87.1655 **(+0.1056)** | 91.6522 (-0.0504) | 88.3929 (-0.2764) | 80.6818 (-0.4882) | 3.4389 (+0.0118) |
+| H2 | **+8,000** | 87.6403 (-0.0326) | 87.1519 **(+0.0920)** | 91.6491 (-0.0534) | 88.4716 (-0.1977) | 80.8302 (-0.3398) | 3.4466 (+0.0195) |
+| H2 | +10,000 | 87.6398 (-0.0331) | 87.1669 **(+0.1070)** | 91.6468 (-0.0558) | 88.4631 (-0.2062) | 80.8330 (-0.3370) | 3.4430 (+0.0159) |
 | H3 | +2,000 | 87.6488 (-0.0241) | 87.1370 **(+0.0771)** | 91.6348 (-0.0677) | 87.5744 (-1.0949) | 79.1372 (-2.0329) | 3.4063 **(-0.0209)** |
-
-每组先在本卡重测 VesMamba，要求零初始化模型在 16 例上的二值预测与该基线完全一致。表中的 90,000 步为各组独立的基线复测，训练前检查不计入正式轮次。不同设备的推理结果有微小差异，配对时按 `validation.csv` 的 `run` 列匹配同组的 `V90k`。
-
-**H3 首轮**　+2,000 步时，clDice 提高 0.0771 个百分点，HD95 降低 0.0209 mm，Dice 下降 0.0241 个百分点。BDR80 在 14 例上下降，2 例持平，平均下降 2.0329 个百分点。
-
-## H1 的收益与取舍
-
-| +6,000 步相对 VesMamba | 配对均值差 | 配对 95% 区间 | 改善 / 持平 / 下降 |
-|---|---:|---:|---:|
-| Dice（百分点） | +0.0320 | [−0.1024, +0.1783] | 7 / 0 / 9 |
-| BDR80（百分点） | −0.2465 | [−0.4368, −0.0518] | 2 / 3 / 11 |
-| HD95（mm） | −0.0141 | [−0.0725, +0.0401] | 5 / 7 / 4 |
-
-- **边界和体积**　+6,000 步时平均每例误检减少 0.641 mL，漏检增加 0.502 mL。按到真值相反类别体素中心的距离划分，≤1.6 mm 区域对 Dice 变化贡献 −0.0471 个百分点，其他区域贡献 +0.0791 个百分点。HD95 下降与边界带内的 Dice 损失同时出现。
-- **基线误差方向**　VesMamba 误检体积大于漏检体积的 7 例中，平均 Dice 提高 0.1337 个百分点。其余 9 例平均下降 0.0472 个百分点。分组使用真值，仅用于分析。
-- **分支覆盖**　+4,000 步是 H1 唯一 BDR80 提高的轮次，Dice 同期下降 0.0343 个百分点，HD95 增加 0.0447 mm。固定终点 +10,000 步的 Dice 差为 +0.0003 个百分点，16 例的 BDR80 均下降。
-
-![H1 五轮六指标三线表](figures/h1_val16.png)
-
-## 三种改动分别检验什么
-
-三组都冻结 VesMamba 原参数，在复制的解码层上更新权重。新增分支用零初始化卷积写回特征。主损失为 soft Dice 损失与 0.25 倍二元交叉熵之和。保护项约束有序路径覆盖、教师已命中的中心点和邻近决策边界的真背景，前 1,000 步线性增加权重。
-
-| 方案 | 新分支与监督 | 观察重点 |
-|---|---|---|
-| [H1 模型](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/code/h1/h1run/model.py) · [损失](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/code/h1/h1run/loss.py) | 在 1/16 和 1/8 尺度沿三个空间轴分别计算注意力，修正三级跳连和两级解码特征。复制末三级解码层，加半分辨率中心线监督。 | 深层上下文能否提高 Dice 并保住分支覆盖？ |
-| [H2 模型](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/code/h23/h23run/model.py) · [距离监督](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/code/h23/h23run/distance.py) | 拼接 CT 局部对比、浅层编码和解码特征，将 2³ 个体素重排到通道维，保留每个位置。复制末两级解码层，监督 2.4 mm 内的有符号体素中心距离。 | 1.6 mm 边界带的 Dice 贡献能否转正，其他区域的漏检是否同步减少？ |
-| [H3 模型](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/code/h23/h23run/model.py) · [走向监督](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/code/h23/h23run/axes.py) | 预测 13 个无向轴的权重，在两个半径上聚合沿轴两端的特征。复制末三级解码层，用有序路径的局部方向和中心线监督。 | 分支覆盖和累计漏检长度能否同时改善，误检体积及 HD95 是否增加？ |
-
-[H2 与 H3 的损失函数](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/code/h23/h23run/loss.py) · [分区算法](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/code/h23/h23run/regions.py) · [跨组对照](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/code/h23/compare_h123.py)
+| H3 | +4,000 | 87.5492 (-0.1237) | 86.9290 (-0.1309) | 91.5670 (-0.1356) | 89.7859 **(+1.1165)** | 82.7052 **(+1.5351)** | 3.6766 (+0.2495) |
+| H3 | +6,000 | 87.6326 (-0.0402) | 87.1311 **(+0.0712)** | 91.6799 (-0.0227) | 89.0079 **(+0.3386)** | 81.6111 **(+0.4410)** | 3.4825 (+0.0554) |
+| H3 | +8,000 | 87.6405 (-0.0324) | 87.1569 **(+0.0970)** | 91.6815 (-0.0211) | 88.3745 (-0.2948) | 80.6062 (-0.5639) | 3.4032 **(-0.0239)** |
+| H3 | **+10,000** | 87.6534 (-0.0195) | 87.2022 **(+0.1423)** | 91.6793 (-0.0233) | 88.3279 (-0.3414) | 80.5393 (-0.6308) | 3.4152 **(-0.0120)** |
+| I1 | **+2,000** | 87.6670 (-0.0059) | 86.9539 (-0.1060) | 91.7315 **(+0.0290)** | 88.7461 **(+0.0768)** | 81.1171 (-0.0529) | 3.4401 (+0.0130) |
+| I1 | +4,000 | 87.6351 (-0.0378) | 86.9489 (-0.1110) | 91.7126 **(+0.0100)** | 88.6640 (-0.0053) | 81.0500 (-0.1201) | 3.4495 (+0.0224) |
+| I1 | +6,000 | 87.6418 (-0.0311) | 87.0653 **(+0.0054)** | 91.7235 **(+0.0210)** | 88.4866 (-0.1828) | 80.8609 (-0.3092) | 3.3906 **(-0.0365)** |
+| I1 | +8,000 | 87.6614 (-0.0115) | 87.0447 (-0.0152) | 91.7421 **(+0.0395)** | 88.7057 **(+0.0364)** | 81.1811 **(+0.0111)** | 3.3839 **(-0.0432)** |
+| I1 | +10,000 | 87.6631 (-0.0098) | 87.0424 (-0.0174) | 91.7405 **(+0.0379)** | 88.7035 **(+0.0341)** | 81.1963 **(+0.0263)** | 3.3876 **(-0.0396)** |
 
 ## 旧预测掩膜能提供多少纠错空间
 
@@ -73,13 +106,16 @@
 
 只在这 20 份旧掩膜与基线之间选择，要达到 88% 至少需实现理想 Dice 增益的 55.7%。该[分析](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/code/h1/PARSE2022_ZeroTrain_Audit.py)使用真值，未加入 BDR80 或 HD95 限制。它不能作为推理成绩，也不限制能够修改候选一致区域的 H 系列模型。
 
-## 评估与复现范围
+加入 H1 五轮后，旧候选与 H1 的真值辅助逐体素理想 Dice 为 88.79552%。H1 +6,000 步在旧预测一致区对 Dice 的贡献为 +0.04897 个百分点，分歧区为 −0.01701 个百分点。若用真值仅恢复被误删的真中心点，理想 Dice 为 87.71444%。若恢复全部被误删的真阳性体素，理想 Dice 为 88.04304%。这些反事实仅量化纠错空间。[H1 五轮反事实均值](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/h1_audit.csv) · [诊断代码](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/code/i1/PARSE2022_H_Audit.py)
 
-H2 和 H3 已通过各自的零步检查。两张 RTX 3090 上的 VesMamba 在 16 例上的逐例评分一致。
+## 训练协议与数据说明
 
-- 按患者固定划分 64 例训练、16 例验证、20 例测试。本页仅报告 16 例验证，单种子 2026。0.8 mm 网格，128³ 裁块，批量 2。滑窗步长比例 0.5，关闭镜像增强，按原始网格评分。
-- H2 使用 `CUBLAS_WORKSPACE_CONFIG=:4096:8`，整例推理时启用 PyTorch 确定性算法，推理结束后恢复训练设置。各组分别使用同卡、同设置的基线作为参照。
-- AdamW，新增层与复制层峰值学习率分别为 2×10⁻⁴ 和 3×10⁻⁶，预热 250 步后余弦退火，FP16 混合精度。每 2,000 步验证一次。五轮齐全后按未舍入的平均 Dice 选最高轮，并列时取较早轮，同时单列固定终点。
-- 选中轮的 Dice 须高于基线、BDR80 不低于基线、HD95 不高于基线，三项同时成立才算取得进展。开发目标另要求 Dice 严格超过 88%。`selection.csv` 的 `stop` 表示该配置完成后没有通过上述联合条件。
-- 患者配对 bootstrap 重采样 10,000 次。区间描述这批验证患者的变异，未校正多轮选模，无法估计跨种子波动。HD95 降幅的区间包含零。
-- [H1 运行入口](code/h1/run.py) 使用 PyTorch 2.8，读取 `$SRC/f23_20261226/results/F3/config.json`。[H2 和 H3 运行入口](code/h23/run.py) 使用 PyTorch 2.1，读取 `code/reference/F3/config.json`。两者都需要原 PARSE2022 工程、VesMamba、V90k 权重、预处理数据、路径标注和原评分模块。公开材料包含方法实现和汇总统计，未包含患者影像、标签、逐例记录或模型权重。
+- 先在同卡重测 VesMamba，并要求各方法第 0 步与基线在 16 例上的原始网格二值预测逐体素一致。滑窗步长比例 0.5，关闭镜像增强。H2 和 I1 的整例验证启用确定性算法。四组均使用批量 2、AdamW、FP16 混合精度，预热 250 步后余弦退火。
+- H 系列新增层与复制层的峰值学习率分别为 2×10⁻⁴ 和 3×10⁻⁶。I1 的上下文与辅助头为 2×10⁻⁴，学生 1/8、1/16 编码级、瓶颈与 MSAG 为 2×10⁻⁶，末三级解码为 3×10⁻⁶。
+- 选中轮的进展标准为 Dice 高于同卡基线、BDR80 不低于基线、HD95 不高于基线。开发目标另要求 Dice 严格超过 88%。`selection.csv` 的 `stop` 表示完成五轮后未通过联合条件。
+- `validation.csv` 按 `run` 匹配各自的 `V90k` 复测。除六个主指标外，统计骨架精确率、误检与漏检体积、最长缺口、漏检长度及 ≥3 mm 缺口数。`paired.csv` 含各项差值、改善/持平/下降例数和去一例后的差值范围。`regions.csv` 的体素数为合计，体积和 Dice 贡献为逐患者均值。`branches.csv` 为全部 16 例的分支数，`h1_audit.csv` 的分支数和体素数为每例均值。
+- 运行入口为 [H1](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/code/h1/run.py)、[H2 与 H3](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/code/h23/run.py)、[I1](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/code/i1/run.py)。H1 使用 PyTorch 2.8，本地 H2、H3、I1 使用 PyTorch 2.1。运行需要原 PARSE2022 工程、VesMamba、V90k 权重、F3 配置、预处理数据、路径标注和评估依赖。
+
+## 解读范围
+
+患者配对 bootstrap 重采样 10,000 次，报告 2.5% 和 97.5% 分位数。同一批患者参与选模和比较，区间未校正多轮选择，单种子无法估计跨种子波动。I1 同时改变了视野、采样、增强、损失及解冻范围，现有结果无法单独估计双视野的贡献。判断其增益需要在相同采样、增强和训练预算下与 VesMamba 续训对照比较。留出的 20 例未参与本轮开发。

@@ -1,5 +1,5 @@
 arm,demo,status,missing_steps,selected_step,fixed_final_step,selected_dice,delta_dice_pp,delta_bdr80_pp,delta_hd95_mm,joint_point_pass,target_pass,simultaneous_direction_screen,min_loo_dice_pp
 J1,0,stop,,2000,10000,87.46243401239687,-0.21045956037332836,-0.5598416731100166,0.14175721705354422,0,0,0,-0.24203517858690304
 J2,0,stop,,2000,10000,87.42619012850285,-0.24670344426733326,-0.903648578724392,0.11818563944592335,0,0,0,-0.28099901316714976
-Vmatch,0,incomplete,4000 6000 8000 10000,,,,,,,,,,
-J3,0,incomplete,4000 6000 8000 10000,,,,,,,,,,
+Vmatch,0,incomplete,6000 8000 10000,,,,,,,,,,
+J3,0,incomplete,6000 8000 10000,,,,,,,,,,

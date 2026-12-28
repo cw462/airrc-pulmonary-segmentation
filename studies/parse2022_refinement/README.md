@@ -1,5 +1,7 @@
 # PARSE2022 肺动脉分割 · VesMamba 改进实验
 
+**[J1、J2、J3 与 Vmatch 六指标验证](j123/README.md)**　续训 2,000 步时，J3 的 BDR80 较原始 VesMamba 提高 1.0587 个百分点，较相同步数的原结构对照 Vmatch 低 0.1261 个百分点。[报告原文](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/j123/README.md) · [逐轮结果](j123/validation.csv) · [等步配对](j123/vs_Vmatch.csv) · [代码](j123/code/)
+
 **[H1、H2、H3 与 I1 六指标验证](h123/README.md)**　四组均已完成五轮验证。H1 的 Dice 最高，H3 在 +4,000 步时 BDR80 提高 1.5351 个百分点，I1 在固定终点有四项指标均值改善。[完整报告原文](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/h123/README.md) · [逐轮结果](h123/validation.csv) · [配对区间](h123/paired.csv) · [代码](h123/code/)
 
 **[F2+、G1 与 G1D 五轮验证](f2plus_g1/README.md)**　F2+ 续训 4,000 步时，BDR80 较 VesMamba 提高 0.1923 个百分点，Dice 下降 0.0039 个百分点。[完整报告原文](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/f2plus_g1/README.md) · [逐轮结果](f2plus_g1/validation.csv) · [代码](f2plus_g1/code/)

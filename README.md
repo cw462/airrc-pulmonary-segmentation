@@ -7,6 +7,7 @@
 | 研究 | 评估范围 | 内容 |
 |---|---|---|
 | **[PARSE2022 · VesMamba 改进方案与五指标](studies/parse2022_refinement/README.md)** | 独立训练，16 例验证 | 原 Ours、VesMamba、A0 至 E1 的设计与配对差值，[修正头和损失实现](studies/parse2022_refinement/methods/) |
+| **[PARSE2022 · J1、J2、J3 与 Vmatch](studies/parse2022_refinement/j123/README.md)** | 同一批 16 例验证 | 六指标、分支得失和误检分析，分别对照原始 VesMamba 与等步续训，[三线表](studies/parse2022_refinement/j123/figures/PARSE2022_val16_02000.pdf)与[方法实现](studies/parse2022_refinement/j123/code/) |
 | **[PARSE2022 · H1、H2、H3 与 I1](studies/parse2022_refinement/h123/README.md)** | 同一批 16 例验证 | 四种 VesMamba 改进方案、20 轮六指标、分支与误差分析、[三线表](studies/parse2022_refinement/h123/figures/PARSE2022_val16.pdf)与[训练代码](studies/parse2022_refinement/h123/code/) |
 | **[PARSE2022 · F2+、G1 与 G1D](studies/parse2022_refinement/f2plus_g1/README.md)** | 同一批 16 例验证 | 五轮对照、选模结果、三线表与[训练代码](studies/parse2022_refinement/f2plus_g1/code/) |
 | **[PARSE2022 · F2 与 F3 逐轮对照](studies/parse2022_refinement/f23/README.md)** | 同一批 16 例验证 | 跳连引导上采样、前景与邻近背景原型，含五指标、分支得失和训练统计 |

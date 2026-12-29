@@ -1,5 +1,7 @@
 # PARSE2022 肺动脉分割 · VesMamba 改进实验
 
+**[K4-A 至 K4-D 与 K4-C 验证](k4/README.md)**　K4-C 的验证 Dice 为 87.7145%，BDR80 为 81.9750%，HD95 为 3.4852 mm。四种方案均有训练集选择器四折结果。[完整报告原文](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/refs/heads/main/studies/parse2022_refinement/k4/README.md) · [六指标与配对区间](k4/val16/paired.csv) · [模型与风险代码](k4/code/README.md)
+
 **[K1、K2、K3 与 Probe](k123/README.md)**　K1 的 Dice 与基线接近。K2 和 K3 的 BDR80 分别提高 4.8829 和 2.1380 个百分点，带外误检抵消了边界附近的 Dice 收益。[完整报告原文](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/refs/heads/main/studies/parse2022_refinement/k123/README.md) · [六指标三线表](k123/figures/all_rounds.pdf) · [Probe 四折分析](k123/probe/README.md) · [设计与实现](k123/code/README.md)
 
 **[K0 纠错潜力与 K1 设计依据](k0/README.md)**　全部增删的 Dice 为 87.3902%。使用真值按块筛选并保护中心线，理想上界为 88.8309%。[报告原文](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/k0/README.md) · [增删统计](k0/edits.csv) · [配对区间](k0/paired.csv)

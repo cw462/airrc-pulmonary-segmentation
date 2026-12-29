@@ -1,0 +1,27 @@
+{
+  "selected": {
+    "M1": 2000,
+    "Vmatch": 4000
+  },
+  "seed": 2026,
+  "control_code": "J_v1",
+  "shared_metrics": [
+    "dice",
+    "bdr80",
+    "hd95",
+    "cldice",
+    "nsd",
+    "tsens",
+    "tprec",
+    "fp_ml",
+    "fn_ml",
+    "longest_gap_mm",
+    "missed_length_mm",
+    "gaps_ge3mm"
+  ],
+  "crop_sampling_matched": true,
+  "sampling_matched": false,
+  "extra_sparse_point_sampling": true,
+  "time_cap_evaluable": false,
+  "note": "Exploratory val16. Intervals unadjusted for model selection."
+}

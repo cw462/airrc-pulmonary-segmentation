@@ -1,0 +1,2 @@
+arm,status,missing_steps,selected_step,fixed_final_step,selected_dice,delta_dice_pp,delta_bdr80_pp,delta_hd95_mm,joint_point_pass,target_pass,marginal_intervals_direction_screen,min_loo_dice_pp
+M1,stop,,2000,10000,87.6797110380146,0.006817465244405518,0.12096257399380539,0.013561441243233663,0,0,0,0.002722033208678454

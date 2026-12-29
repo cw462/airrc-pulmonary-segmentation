@@ -1,0 +1,3 @@
+arm,edition,augmentation,teacher_s,cache_s,train_s,teacher_cache_train_s,train_peak_MiB,val_total_s,val16_pipeline_s_median,val16_peak_MiB,trainable,inference,cap_s,last_under_cap,used_s,unused_s
+M1,M1,paired_flip_gain_v1,unknown,485.9383409129805,2864.273269487894,,5704.0,7265.005466884031,987.4707126279827,7976.0,46388,68884761,,0,,
+Vmatch,J_v1,paired_flip_gain_v1,0.0,2.197671852991334,6365.256308400989,6367.45398025398,10260.0,5668.323872993002,718.9533172039955,4472.0,38303387,68838373,,0,,

@@ -1,5 +1,7 @@
 # PARSE2022 肺动脉分割 · VesMamba 改进实验
 
+**[M1 五轮验证与 Vmatch 对照](m1/README.md)**　M1 入选轮 Dice 87.6797%，BDR80 81.2910%，HD95 3.4407 mm。五轮均未同时达到三项目标。[完整报告原文](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/refs/heads/main/studies/parse2022_refinement/m1/README.md) · [设计与公式](m1/code/DESIGN.md) · [六指标数据](m1/validation.csv) · [误添诊断](m1/diagnostics/dice_bounds.csv)
+
 **[K4-A 至 K4-D 与 K4-C 验证](k4/README.md)**　K4-C 的验证 Dice 为 87.7145%，BDR80 为 81.9750%，HD95 为 3.4852 mm。四种方案均有训练集选择器四折结果。[完整报告原文](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/refs/heads/main/studies/parse2022_refinement/k4/README.md) · [六指标与配对区间](k4/val16/paired.csv) · [模型与风险代码](k4/code/README.md)
 
 **[K1、K2、K3 与 Probe](k123/README.md)**　K1 的 Dice 与基线接近。K2 和 K3 的 BDR80 分别提高 4.8829 和 2.1380 个百分点，带外误检抵消了边界附近的 Dice 收益。[完整报告原文](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/refs/heads/main/studies/parse2022_refinement/k123/README.md) · [六指标三线表](k123/figures/all_rounds.pdf) · [Probe 四折分析](k123/probe/README.md) · [设计与实现](k123/code/README.md)

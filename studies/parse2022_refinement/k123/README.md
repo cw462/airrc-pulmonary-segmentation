@@ -2,7 +2,7 @@
 
 **K1 的 Dice 与原始 VesMamba 几乎相同。K2、K3 提高了分支覆盖率，同时增加了误检。** 三组均完成 10,000 步，尚无一组在同一轮同时达到 Dice 高于 88% 且超过 VesMamba、BDR80 不下降、HD95 不增加的目标。
 
-[报告纯文本](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/k123/README.md) · [六指标三线表](figures/selected.png) · [入选轮及五轮全表 PDF](figures/all_rounds.pdf) · [Probe 四折分析](probe/README.md) · [K1 设计](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/k123/code/K1/DESIGN.md) · [K2、K3 设计](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/k123/code/K23/DESIGN.md) · [算法实现](code/README.md)
+[报告纯文本](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/refs/heads/main/studies/parse2022_refinement/k123/README.md) · [六指标三线表](figures/selected.png) · [入选轮及五轮全表 PDF](figures/all_rounds.pdf) · [Probe 四折分析](probe/README.md) · [K1 设计](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/k123/code/K1/DESIGN.md) · [K2、K3 设计](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/main/studies/parse2022_refinement/k123/code/K23/DESIGN.md) · [算法实现](code/README.md)
 
 ## 1　同一批 16 例验证患者
 

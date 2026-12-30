@@ -1,5 +1,7 @@
 # PARSE2022 肺动脉分割 · VesMamba 改进实验
 
+**[M2-A 与 M2-B 五轮验证](m2/README.md)**　M2-A 的 Dice 为 87.7326%。M2-B 入选轮的 BDR80 提高 1.8864 个百分点，HD95 降低 0.0147 mm，Dice 为 87.6624%。两者各有五项均值优于 VesMamba。[完整报告原文](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/refs/heads/main/studies/parse2022_refinement/m2/README.md) · [改进方案](m2/DESIGN.md) · [五轮三线表](m2/figures/PARSE2022_M2_val16.png) · [误检和漏检](m2/diagnostics/errors.csv)
+
 **[M1 五轮验证与 Vmatch 对照](m1/README.md)**　M1 入选轮 Dice 87.6797%，BDR80 81.2910%，HD95 3.4407 mm。五轮均未同时达到三项目标。[完整报告原文](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/refs/heads/main/studies/parse2022_refinement/m1/README.md) · [设计与公式](m1/code/DESIGN.md) · [六指标数据](m1/validation.csv) · [误添诊断](m1/diagnostics/dice_bounds.csv)
 
 **[K4-A 至 K4-D 与 K4-C 验证](k4/README.md)**　K4-C 的验证 Dice 为 87.7145%，BDR80 为 81.9750%，HD95 为 3.4852 mm。四种方案均有训练集选择器四折结果。[完整报告原文](https://raw.githubusercontent.com/cw462/airrc-pulmonary-segmentation/refs/heads/main/studies/parse2022_refinement/k4/README.md) · [六指标与配对区间](k4/val16/paired.csv) · [模型与风险代码](k4/code/README.md)

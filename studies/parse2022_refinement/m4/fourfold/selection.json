@@ -1,0 +1,27 @@
+{
+ "chosen": "B",
+ "candidates": [
+  {
+   "method": "B",
+   "delta": -0.004439386303459969,
+   "eligible": false,
+   "positive_folds": 2,
+   "lost": 0
+  },
+  {
+   "method": "A",
+   "delta": -0.003929831881990253,
+   "eligible": false,
+   "positive_folds": 2,
+   "lost": 2
+  },
+  {
+   "method": "B0",
+   "delta": -0.005152897530720679,
+   "eligible": false,
+   "positive_folds": 1,
+   "lost": 2
+  }
+ ],
+ "priority_B_diagnostic": true
+}

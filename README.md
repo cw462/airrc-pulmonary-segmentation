@@ -7,6 +7,7 @@
 | 研究 | 评估范围 | 内容 |
 |---|---|---|
 | **[PARSE2022 · VesMamba 改进方案与五指标](studies/parse2022_refinement/README.md)** | 独立训练，16 例验证 | 原 Ours、VesMamba、A0 至 E1 的设计与配对差值，[修正头和损失实现](studies/parse2022_refinement/methods/) |
+| **[PARSE2022 · M4 与 M3-B](studies/parse2022_refinement/m4/README.md)** | 64 例四折与 16 例开发验证 | [双尺度分支保护](studies/parse2022_refinement/m4/DESIGN.md)、[四折 Probe](studies/parse2022_refinement/m4/probe/README.md)、[六指标三线表](studies/parse2022_refinement/m4/figures/PARSE2022_M4_val16.pdf)、[假阳性与分支恢复](studies/parse2022_refinement/m4/diagnostics/README.md)及 M5 设计依据 |
 | **[PARSE2022 · M3-A1、M3-A2、M3-B](studies/parse2022_refinement/m3/README.md)** | 64 例四折与 16 例开发验证 | [管壁与路径设计](studies/parse2022_refinement/m3/DESIGN.md)、[六指标三线表](studies/parse2022_refinement/m3/figures/PARSE2022_M3_val16.pdf)、[假阳性与分支补回](studies/parse2022_refinement/m3/diagnostics/README.md)及 M4 设计依据 |
 | **[PARSE2022 · M2-A 与 M2-B](studies/parse2022_refinement/m2/README.md)** | 16 例验证，固定规则与融合头五轮 | [融合设计](studies/parse2022_refinement/m2/DESIGN.md)、[六指标三线表](studies/parse2022_refinement/m2/figures/PARSE2022_M2_val16.pdf)、假阳性与漏分割、边界分区及 Dice 上限 |
 | **[PARSE2022 · M1 与 Vmatch](studies/parse2022_refinement/m1/README.md)** | 同一批 16 例验证，单种子五轮 | [改进设计](studies/parse2022_refinement/m1/code/DESIGN.md)、六指标及配对区间、管壁与末梢增删、边界误添分析 |

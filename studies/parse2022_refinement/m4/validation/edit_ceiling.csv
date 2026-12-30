@@ -1,0 +1,6 @@
+scenario,n,dice_pct
+M2-B,16,87.6623816713999
+M4-B,16,87.62687120801608
+oracle_drop_only,16,87.6856691764528
+oracle_add_only,16,87.68333166476945
+oracle_subset_of_M4_flips,16,87.70662024380506

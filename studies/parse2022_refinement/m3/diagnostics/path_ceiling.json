@@ -1,0 +1,13 @@
+{
+ "paths": 5672,
+ "point_count": 8743,
+ "possible_tp": 3255,
+ "precision_filter": 470,
+ "joint_filter": 39,
+ "accepted": 23,
+ "n_add": 33,
+ "n": 16,
+ "base": 87.67584309496665,
+ "optimistic": 87.71177644097018,
+ "scope": "16 validation cases. Uses labels to add every correct proposal voxel, ignoring path continuity. Not a model prediction."
+}

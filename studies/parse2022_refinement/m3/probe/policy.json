@@ -1,0 +1,8 @@
+{
+ "fitted_on": "64 outer-fold predictions only",
+ "cutoff": {
+  "multi": 0.6535484194755554,
+  "risk": 0.6373037695884705
+ },
+ "seed": 2026
+}
